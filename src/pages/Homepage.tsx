@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Phone, Star, MapPin, Clock, ArrowRight, X, Mail } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Phone, Star, MapPin, Clock, ArrowRight, X, Mail, Apple, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../contexts/SupabaseContext';
 import { RatingsCounter } from '../utils/ratingsCounter';
+import { usePWA } from '../contexts/PWAContext';
 
 interface SliderImage {
   id: string;
@@ -24,6 +25,7 @@ interface ServiceItem {
 
 export default function Homepage() {
   const navigate = useNavigate();
+  const { isInstallable, installApp } = usePWA();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [sliderImages, setSliderImages] = useState<SliderImage[]>([]);
   const [imagesLoaded, setImagesLoaded] = useState<{ [key: string]: boolean }>({});
@@ -1168,14 +1170,40 @@ export default function Homepage() {
               </ul>
             </div>
 
-            {/* Quick Links */}
+            {/* Download App */}
             <div>
-              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
-                <li><a href="/health" className="hover:text-white transition-colors">Health Services</a></li>
-                <li><a href="/admin" className="hover:text-white transition-colors">Admin Panel</a></li>
-              </ul>
+              <h4 className="text-lg font-semibold mb-4">Download App</h4>
+              <div className="space-y-3">
+                {isInstallable && (
+                  <button
+                    onClick={installApp}
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-4 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center gap-2"
+                  >
+                    <Download className="h-5 w-5" />
+                    Install App
+                  </button>
+                )}
+                <a
+                  href="https://apps.apple.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-black hover:bg-gray-900 text-white px-4 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center gap-2"
+                >
+                  <Apple className="h-5 w-5" />
+                  App Store
+                </a>
+                <a
+                  href="https://play.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-4 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center gap-2"
+                >
+                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M3.609 1.814L13.792 12 3.609 22.186A1.5 1.5 0 0 1 1.5 21V3a1.5 1.5 0 0 1 2.109-1.186zm16.5 2.372v16.628l6.891-8.314-6.891-8.314z"/>
+                  </svg>
+                  Play Store
+                </a>
+              </div>
             </div>
           </div>
 
