@@ -316,7 +316,7 @@ export default function Homepage() {
       </header>
 
       {/* Image Slider */}
-      <div className="relative h-96 overflow-hidden bg-gray-200">
+      <div className="relative h-96 overflow-hidden bg-white">
         {sliderImages.length > 0 && (
           <>
             <div className="absolute inset-0 transition-transform duration-500 ease-in-out"
@@ -325,15 +325,14 @@ export default function Homepage() {
                 {sliderImages.map((image, index) => (
                   <div key={image.id} className="w-full h-full flex-shrink-0 relative">
                     {!imagesLoaded[image.id] && (
-                      <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-gray-300 via-gray-200 to-gray-300 bg-[length:200%_100%]">
+                      <div className="absolute inset-0 bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100 animate-shimmer">
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="text-center">
-                            <div className="relative w-16 h-16 mx-auto mb-4">
-                              <div className="absolute inset-0 rounded-full border-4 border-blue-200"></div>
+                            <div className="relative w-20 h-20 mx-auto mb-4">
+                              <div className="absolute inset-0 rounded-full border-4 border-blue-100"></div>
                               <div className="absolute inset-0 rounded-full border-4 border-blue-600 border-t-transparent animate-spin"></div>
                             </div>
-                            <div className="h-8 bg-gray-300 rounded-lg w-64 mx-auto mb-3"></div>
-                            <div className="h-4 bg-gray-300 rounded-lg w-48 mx-auto"></div>
+                            <p className="text-blue-600 font-semibold text-lg animate-pulse">Loading Image...</p>
                           </div>
                         </div>
                       </div>
@@ -341,21 +340,11 @@ export default function Homepage() {
                     <img
                       src={image.image_url}
                       alt={image.title}
-                      className={`w-full h-full object-cover transition-opacity duration-500 ${
+                      className={`w-full h-full object-cover transition-opacity duration-700 ${
                         imagesLoaded[image.id] ? 'opacity-100' : 'opacity-0'
                       }`}
                       onLoad={() => setImagesLoaded(prev => ({ ...prev, [image.id]: true }))}
                     />
-                    {imagesLoaded[image.id] && (
-                      <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-                        <div className="text-center">
-                          <h2 className="text-4xl font-bold text-white mb-6">{image.title}</h2>
-                          <div className="flex justify-center space-x-4">
-
-                          </div>
-                        </div>
-                      </div>
-                    )}
                   </div>
                 ))}
               </div>
@@ -364,25 +353,25 @@ export default function Homepage() {
             {/* Slider Controls */}
             <button
               onClick={prevSlide}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full transition-all"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-gray-800 p-3 rounded-full transition-all shadow-lg hover:scale-110"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
             <button
               onClick={nextSlide}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full transition-all"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-gray-800 p-3 rounded-full transition-all shadow-lg hover:scale-110"
             >
               <ChevronRight className="h-6 w-6" />
             </button>
 
             {/* Slider Indicators */}
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex space-x-2">
               {sliderImages.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}
                   className={`w-3 h-3 rounded-full transition-all ${
-                    index === currentSlide ? 'bg-white' : 'bg-white bg-opacity-50'
+                    index === currentSlide ? 'bg-blue-600 scale-125' : 'bg-white bg-opacity-70'
                   }`}
                 />
               ))}
@@ -391,20 +380,20 @@ export default function Homepage() {
         )}
 
       {/* Call and WhatsApp Buttons - Inside Slider at Bottom */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-4 z-20">
+      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-4 z-20">
         <a
           href="tel:+917678229653"
-          className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors flex items-center shadow-lg"
+          className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-all transform hover:scale-105 flex items-center shadow-xl"
         >
           <Phone className="h-5 w-5 mr-2" />
           Call Now
         </a>
-        
+
         <a
           href="https://wa.me/917678229653"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors flex items-center shadow-lg"
+          className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-all transform hover:scale-105 flex items-center shadow-xl"
         >
           <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.109"/>
